@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regimen — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #0f1419; --card: #182028; --text: #e6edf3; --muted: #9aa7b4; --accent: #64d2c6; --border: #2a3440; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --accent: #0f766e; --border: #d8dee4; } }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.9rem; margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 28px; }
+    h2 { font-size: 1.2rem; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    ul { padding-left: 20px; }
+    code { font-size: 0.88em; background: var(--card); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+    footer { margin-top: 40px; font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../index.html">&larr; All apps</a></p>
+    <h1>Privacy Policy — Regimen</h1>
+    <p class="meta">Package: <code>com.wcg90.regimen</code> &middot; Developer: Will Gentry &middot; Effective: December 26, 2026</p>
+
+    <h2>Overview</h2>
+    <p>Regimen is an offline-first medication, routine, and habit tracking app. It does not require an account, does not request the Android <code>INTERNET</code> permission, contains no ads or third-party analytics SDKs, and does not operate any cloud servers.</p>
+
+    <h2>Health Connect Permissions &amp; Use</h2>
+    <p>If you link habits to Health Connect, Regimen requests read-only access solely for the categories you choose to automatically complete linked habits and maintain your streaks locally on your device:</p>
+    <ul>
+      <li><code>READ_WEIGHT</code>, <code>READ_BODY_FAT</code></li>
+      <li><code>READ_STEPS</code>, <code>READ_EXERCISE</code>, <code>READ_DISTANCE</code>, <code>READ_ACTIVE_CALORIES_BURNED</code>, <code>READ_FLOORS_CLIMBED</code></li>
+      <li><code>READ_BLOOD_PRESSURE</code>, <code>READ_RESTING_HEART_RATE</code>, <code>READ_BLOOD_GLUCOSE</code></li>
+      <li><code>READ_MINDFULNESS</code>, <code>READ_SLEEP</code>, <code>READ_NUTRITION</code>, <code>READ_HYDRATION</code></li>
+      <li><code>READ_HEALTH_DATA_HISTORY</code> &amp; <code>READ_HEALTH_DATA_IN_BACKGROUND</code></li>
+    </ul>
+
+    <h2>Limited Use &amp; Data Sharing</h2>
+    <p>The use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements. All medication schedules, habit logs, and synced Health Connect records stay locally in Regimen's private Room database. Regimen never sells, rents, shares, or uploads health data to external servers or uses it for advertising.</p>
+
+    <h2>Alarms &amp; Notifications</h2>
+    <p>Regimen uses <code>SCHEDULE_EXACT_ALARM</code>, <code>POST_NOTIFICATIONS</code>, and <code>RECEIVE_BOOT_COMPLETED</code> solely to deliver timely local medication, refill, and habit reminders on your device (and reschedule them after a reboot or time change).</p>
+
+    <h2>User-Initiated Exports &amp; Backups</h2>
+    <p>Your data never leaves your device unless you explicitly initiate a Storage Access Framework (SAF) JSON backup to a location you pick (such as local storage or personal Google Drive) or tap the report/Gemini share action, which hands off data through Android's share sheet under your direct control.</p>
+
+    <h2>Data Retention &amp; Deletion</h2>
+    <p>You can revoke Health Connect permissions in Android Settings &rarr; Health Connect, or permanently delete all local app data by clearing Regimen's storage or uninstalling the app. Exported backup files remain under your control wherever you saved them.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>Regimen is intended for adults (18+) and is not directed to children under 13.</p>
+
+    <h2>Changes &amp; Contact</h2>
+    <p>Updates to this policy will be posted at this URL with a revised effective date. For questions, contact Will Gentry at <a href="mailto:gentry.will@gmail.com">gentry.will@gmail.com</a>.</p>
+
+    <footer>&copy; 2026 Will Gentry</footer>
+  </main>
+</body>
+</html>

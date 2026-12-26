@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Index — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #0f1419; --card: #182028; --text: #e6edf3; --muted: #9aa7b4; --accent: #e07a5f; --border: #2a3440; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --accent: #b45339; --border: #d8dee4; } }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.9rem; margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 28px; }
+    h2 { font-size: 1.2rem; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    ul { padding-left: 20px; }
+    code { font-size: 0.88em; background: var(--card); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+    footer { margin-top: 40px; font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../index.html">&larr; All apps</a></p>
+    <h1>Privacy Policy — Index</h1>
+    <p class="meta">Package: <code>com.wcg90.index</code> &middot; Developer: Will Gentry &middot; Effective: December 26, 2026</p>
+
+    <h2>Overview</h2>
+    <p>Index is a local-first personal catalog for books, movies, and TV shows. It has no developer accounts, no ads, no third-party analytics SDKs, and no developer-operated backend servers. Your library database lives locally on your device.</p>
+
+    <h2>Network Access &amp; Third-Party Services</h2>
+    <p>Index uses the <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions strictly to connect directly from your device to optional third-party metadata and availability services that you configure or search:</p>
+    <ul>
+      <li><strong>TMDB</strong> &amp; <strong>OMDb</strong> (movie/TV metadata and ratings, using your own API keys)</li>
+      <li><strong>Hardcover</strong> (optional book metadata and shelf sync, using your own personal access token)</li>
+      <li><strong>Open Library</strong> (fallback book metadata search)</li>
+      <li><strong>OverDrive / Libby</strong> (public library availability lookups for library keys you choose)</li>
+      <li><strong>Letterboxd RSS</strong> (optional sync from a public username you enter)</li>
+    </ul>
+    <p>Any API keys or tokens you enter are encrypted locally using Android Keystore (AES-256-GCM) in DataStore and sent only to their respective service endpoints. Requests made to those services are governed by their own privacy policies.</p>
+
+    <h2>User-Initiated Exports &amp; Backups</h2>
+    <p>Manual JSON/CSV exports and optional daily Storage Access Framework (SAF) auto-backups write solely to the file location you choose (such as local storage or your personal Google Drive). Note that JSON backups may include the API keys and usernames you entered so they can be restored across devices; keep backup files in private storage. Sharing to Gemini or other apps happens only when you explicitly tap the share action.</p>
+
+    <h2>Notifications</h2>
+    <p>Index uses <code>POST_NOTIFICATIONS</code> solely for optional local Radar release alerts.</p>
+
+    <h2>Data Collection, Sharing &amp; Deletion</h2>
+    <p>The developer does not collect, store, sell, or share any personal data. You can permanently delete all local app data at any time by clearing Index's storage or uninstalling the app. Exported backup files remain under your control wherever you saved them.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>Index is intended for general/adult audiences (18+ in Play listing) and is not directed to children under 13.</p>
+
+    <h2>Changes &amp; Contact</h2>
+    <p>Updates to this policy will be posted at this URL with a revised effective date. For questions, contact Will Gentry at <a href="mailto:gentry.will@gmail.com">gentry.will@gmail.com</a>.</p>
+
+    <footer>&copy; 2026 Will Gentry</footer>
+  </main>
+</body>
+</html>

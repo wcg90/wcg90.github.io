@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drink Tracker — Privacy Policy</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #0f1419; --card: #182028; --text: #e6edf3; --muted: #9aa7b4; --accent: #52c4ad; --border: #2a3440; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --accent: #1d6a5b; --border: #d8dee4; } }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+    a { color: var(--accent); }
+    h1 { font-size: 1.9rem; margin: 0 0 4px; }
+    .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 28px; }
+    h2 { font-size: 1.2rem; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    ul { padding-left: 20px; }
+    code { font-size: 0.88em; background: var(--card); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
+    footer { margin-top: 40px; font-size: 0.88rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../index.html">&larr; All apps</a></p>
+    <h1>Privacy Policy — Drink Tracker</h1>
+    <p class="meta">Package: <code>com.wcg90.drinktracker</code> &middot; Developer: Will Gentry &middot; Effective: December 26, 2026</p>
+
+    <h2>Overview</h2>
+    <p>Drink Tracker is an offline-first mindful drinking log and recovery tracking app. It does not require an account, does not request the Android <code>INTERNET</code> permission, contains no ads or third-party analytics SDKs, and does not operate any cloud servers.</p>
+
+    <h2>Health Connect Permissions &amp; Use</h2>
+    <p>If you enable Health Connect syncing in Settings, Drink Tracker uses the following permissions strictly on-device:</p>
+    <ul>
+      <li><code>WRITE_ALCOHOL_CONSUMPTION</code> — optionally writes alcohol consumption records for drinks you log</li>
+      <li><code>READ_SLEEP</code>, <code>READ_HEART_RATE</code>, <code>READ_RESTING_HEART_RATE</code>, <code>READ_HEART_RATE_VARIABILITY</code> &amp; <code>READ_RESPIRATORY_RATE</code> — optionally reads overnight recovery metrics for correlations with logged drinks</li>
+      <li><code>READ_HEALTH_DATA_HISTORY</code> &amp; <code>READ_HEALTH_DATA_IN_BACKGROUND</code> — keeps local recovery summaries up to date</li>
+    </ul>
+
+    <h2>Limited Use &amp; Data Sharing</h2>
+    <p>The use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements. All drink plans, logs, and synced recovery summaries stay exclusively on your device. Drink Tracker never sells, rents, shares, or uploads your data to third parties or uses it for advertising.</p>
+
+    <h2>User-Initiated Exports &amp; Backups</h2>
+    <p>Optional manual or daily automatic backups via Android's Storage Access Framework (SAF) write solely to the file you explicitly select (such as local storage or your personal Google Drive). Sharing an analysis prompt to Gemini or another app occurs only when you tap the share action.</p>
+
+    <h2>Notifications</h2>
+    <p>Drink Tracker uses <code>POST_NOTIFICATIONS</code> solely for optional local check-in reminders.</p>
+
+    <h2>Data Retention &amp; Deletion</h2>
+    <p>You can revoke Health Connect permissions in Android Settings &rarr; Health Connect, or permanently delete all local app data by clearing Drink Tracker's storage or uninstalling the app. Exported backup files remain under your control wherever you saved them.</p>
+
+    <h2>Children's Privacy</h2>
+    <p>Drink Tracker is intended strictly for adults of legal drinking age (21+ / 18+ depending on jurisdiction) and is not directed to children.</p>
+
+    <h2>Changes &amp; Contact</h2>
+    <p>Updates to this policy will be posted at this URL with a revised effective date. For questions, contact Will Gentry at <a href="mailto:gentry.will@gmail.com">gentry.will@gmail.com</a>.</p>
+
+    <footer>&copy; 2026 Will Gentry</footer>
+  </main>
+</body>
+</html>
