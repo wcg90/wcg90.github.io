@@ -3,51 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policies — Will Gentry Apps</title>
+  <title>Will Gentry Apps</title>
   <style>
-    :root { color-scheme: light dark; --bg: #0f1419; --card: #182028; --text: #e6edf3; --muted: #9aa7b4; --accent: #64d2c6; --border: #2a3440; }
-    @media (prefers-color-scheme: light) { :root { --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --accent: #0f766e; --border: #d8dee4; } }
+    :root { color-scheme: light dark; --bg: #0f1419; --card: #182028; --text: #e6edf3; --muted: #9aa7b4; --accent: #64d2c6; --border: #2a3440; --pill-bg: #202a34; }
+    @media (prefers-color-scheme: light) { :root { --bg: #f6f8fa; --card: #ffffff; --text: #1f2328; --muted: #59636e; --accent: #0f766e; --border: #d8dee4; --pill-bg: #eef2f6; } }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-    h1 { font-size: 1.85rem; margin: 0 0 8px; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; }
     p.lead { color: var(--muted); margin: 0 0 28px; }
     .list { display: grid; gap: 14px; }
-    a.card { display: block; padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; color: inherit; text-decoration: none; }
-    a.card:hover { border-color: var(--accent); }
-    .card strong { display: block; font-size: 1.05rem; color: var(--accent); }
-    .card span { color: var(--muted); font-size: 0.92rem; }
-    footer { margin-top: 36px; font-size: 0.85rem; color: var(--muted); }
-    footer a { color: var(--accent); }
+    article.card { padding: 18px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+    article.card:hover { border-color: var(--accent); }
+    .card-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 4px; }
+    .card-header h2 { margin: 0; font-size: 1.1rem; color: var(--accent); }
+    .pkg { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: var(--muted); }
+    .desc { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a { display: inline-block; padding: 4px 10px; font-size: 0.84rem; font-weight: 500; color: var(--text); background: var(--pill-bg); border: 1px solid var(--border); border-radius: 8px; text-decoration: none; }
+    .links a:hover { border-color: var(--accent); color: var(--accent); }
+    footer { margin-top: 36px; font-size: 0.86rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <main>
-    <h1>App Privacy Policies</h1>
-    <p class="lead">Privacy policies for Android apps published by Will Gentry.</p>
+    <h1>Will Gentry Apps</h1>
+    <p class="lead">Offline-first, open-source (GPLv3) Android apps built with Kotlin &amp; Jetpack Compose.</p>
     <div class="list">
-      <a class="card" href="privacy/baseline.html">
-        <strong>Baseline</strong>
-        <span>Offline-first recovery, sleep, and health synthesis dashboard (com.wcg90.baseline)</span>
-      </a>
-      <a class="card" href="privacy/regimen.html">
-        <strong>Regimen</strong>
-        <span>Medications, routines, and Health Connect habit tracking (com.wcg90.regimen)</span>
-      </a>
-      <a class="card" href="privacy/valence.html">
-        <strong>Valence</strong>
-        <span>Private mood check-ins with optional Health Connect context (com.wcg90.valence)</span>
-      </a>
-      <a class="card" href="privacy/index.html">
-        <strong>Index</strong>
-        <span>Local-first personal book, movie, and TV catalog (com.wcg90.index)</span>
-      </a>
-      <a class="card" href="privacy/drink-tracker.html">
-        <strong>Drink Tracker</strong>
-        <span>Mindful drink logging and overnight recovery metrics (com.wcg90.drinktracker)</span>
-      </a>
+      <article class="card">
+        <div class="card-header">
+          <h2>Baseline</h2>
+          <span class="pkg">com.wcg90.baseline</span>
+        </div>
+        <p class="desc">Offline-first recovery, sleep, and health synthesis dashboard with Health Connect.</p>
+        <nav class="links" aria-label="Baseline links">
+          <a href="https://github.com/wcg90/baseline">GitHub</a>
+          <a href="https://github.com/wcg90/baseline/releases/latest">Releases</a>
+          <a href="https://github.com/wcg90/baseline/issues/new/choose">Report a Bug</a>
+          <a href="privacy/baseline.html">Privacy Policy</a>
+        </nav>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Valence</h2>
+          <span class="pkg">com.wcg90.valence</span>
+        </div>
+        <p class="desc">Private mood and energy check-ins with optional Health Connect context.</p>
+        <nav class="links" aria-label="Valence links">
+          <a href="https://github.com/wcg90/valence">GitHub</a>
+          <a href="https://github.com/wcg90/valence/releases/latest">Releases</a>
+          <a href="https://github.com/wcg90/valence/issues/new/choose">Report a Bug</a>
+          <a href="privacy/valence.html">Privacy Policy</a>
+        </nav>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Regimen</h2>
+          <span class="pkg">com.wcg90.regimen</span>
+        </div>
+        <p class="desc">Medications, routines, and Health Connect habit tracking.</p>
+        <nav class="links" aria-label="Regimen links">
+          <a href="https://github.com/wcg90/regimen">GitHub</a>
+          <a href="https://github.com/wcg90/regimen/releases/latest">Releases</a>
+          <a href="https://github.com/wcg90/regimen/issues/new/choose">Report a Bug</a>
+          <a href="privacy/regimen.html">Privacy Policy</a>
+        </nav>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Drink Tracker</h2>
+          <span class="pkg">com.wcg90.drinktracker</span>
+        </div>
+        <p class="desc">Mindful drink logging and overnight recovery metrics with Health Connect.</p>
+        <nav class="links" aria-label="Drink Tracker links">
+          <a href="https://github.com/wcg90/drink-tracker">GitHub</a>
+          <a href="https://github.com/wcg90/drink-tracker/releases/latest">Releases</a>
+          <a href="https://github.com/wcg90/drink-tracker/issues/new/choose">Report a Bug</a>
+          <a href="privacy/drink-tracker.html">Privacy Policy</a>
+        </nav>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Index</h2>
+          <span class="pkg">com.wcg90.index</span>
+        </div>
+        <p class="desc">Local-first personal book, movie, and TV catalog with Radar release tracking.</p>
+        <nav class="links" aria-label="Index links">
+          <a href="https://github.com/wcg90/index">GitHub</a>
+          <a href="https://github.com/wcg90/index/releases/latest">Releases</a>
+          <a href="https://github.com/wcg90/index/issues/new/choose">Report a Bug</a>
+          <a href="privacy/index.html">Privacy Policy</a>
+        </nav>
+      </article>
     </div>
     <footer>
-      Questions? Contact <a href="mailto:gentry.will@gmail.com">gentry.will@gmail.com</a>.
+      <a href="https://github.com/wcg90">github.com/wcg90</a>
+      <span>Questions or feedback? <a href="mailto:gentry.will+apps@gmail.com">gentry.will+apps@gmail.com</a></span>
     </footer>
   </main>
 </body>
