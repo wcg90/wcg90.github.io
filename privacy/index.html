@@ -13,6 +13,7 @@
     h1 { font-size: 1.9rem; margin: 0 0 4px; }
     .meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 28px; }
     h2 { font-size: 1.2rem; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.02rem; margin: 18px 0 6px; }
     ul { padding-left: 20px; }
     code { font-size: 0.88em; background: var(--card); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; }
     footer { margin-top: 40px; font-size: 0.88rem; color: var(--muted); }
@@ -22,30 +23,51 @@
   <main>
     <p><a href="../index.html">&larr; All apps</a></p>
     <h1>Privacy Policy — Index</h1>
-    <p class="meta">Package: <code>com.wcg90.index</code> &middot; Developer: Will Gentry &middot; Effective: December 26, 2026</p>
+    <p class="meta">Package: <code>com.wcg90.index</code> &middot; Developer: Will Gentry &middot; Effective: December 28, 2026</p>
 
     <h2>Overview</h2>
-    <p>Index is a local-first personal catalog for books, movies, and TV shows. It has no developer accounts, no ads, no third-party analytics SDKs, and no developer-operated backend servers. Your library database lives locally on your device.</p>
+    <p>Index is a local-first personal catalog for books, movies, and TV shows. It has no developer accounts, no ads, no third-party analytics SDKs, and no developer-operated backend servers. Your library database lives locally on your device, and all network features—including optional Google Drive cloud sync—are user-initiated or opt-in.</p>
 
     <h2>Network Access &amp; Third-Party Services</h2>
-    <p>Index uses the <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions strictly to connect directly from your device to optional third-party metadata and availability services that you configure or search:</p>
+    <p>Index uses the <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions strictly to connect directly from your device over HTTPS/TLS to optional third-party metadata and availability services that you configure or search, and to optional Google Drive cloud sync if you choose to connect your Google account:</p>
     <ul>
       <li><strong>TMDB</strong> &amp; <strong>OMDb</strong> (movie/TV metadata and ratings, using your own API keys)</li>
       <li><strong>Hardcover</strong> (optional book metadata and shelf sync, using your own personal access token)</li>
-      <li><strong>Open Library</strong> (fallback book metadata search)</li>
+      <li><strong>Open Library &amp; Google Books</strong> (fallback book metadata search)</li>
       <li><strong>OverDrive / Libby</strong> (public library availability lookups for library keys you choose)</li>
       <li><strong>Letterboxd RSS</strong> (optional sync from a public username you enter)</li>
+      <li><strong>Google Drive API</strong> (optional two-way cloud sync using your own Google account)</li>
     </ul>
-    <p>Any API keys or tokens you enter are encrypted locally using Android Keystore (AES-256-GCM) in DataStore and sent only to their respective service endpoints. Requests made to those services are governed by their own privacy policies.</p>
+    <p>Any API keys or personal access tokens you enter (TMDB, OMDb, Hardcover) are encrypted locally using Android Keystore (AES-256-GCM) in DataStore and sent only to their respective service endpoints—except when included in a JSON backup you export or when you explicitly enable the opt-in <strong>&ldquo;Sync API keys &amp; tokens&rdquo;</strong> toggle for Google Drive cloud sync. Requests made to third-party services are governed by their own privacy policies.</p>
+
+    <h3>Optional Google Drive Two-Way Sync</h3>
+    <p>If you choose to connect Google Drive in Settings, Index uses Google Play Services authorization and requests strictly a single OAuth scope: <code>https://www.googleapis.com/auth/drive.appdata</code>. Index reads and writes only a single JSON snapshot file (<code>index-cloud-sync-v1.json</code>) inside your Google Drive's private, hidden <code>appDataFolder</code>, and queries your Google account email (<code>drive/v3/about</code>) solely to identify and display the connected account on your device. Index cannot view, read, modify, or delete any other files in your Google Drive.</p>
+    <ul>
+      <li><strong>What is synced:</strong> Books, movies, TV shows (including ratings, notes, tags, progress, completion history, and soft-delete tombstones retained for up to 90 days to propagate deletions across devices), followed authors, portable preferences (streaming providers, Libby libraries, yearly goals, Radar frequency, Letterboxd username, and Hardcover auto-sync setting), and a random per-device ID.</li>
+      <li><strong>When sync runs:</strong> On initial connect, when you tap Sync Now, when opening the app (throttled to every 5 minutes unless local edits are pending), shortly after edits, and periodically every 6 hours via Android WorkManager while automatic sync is enabled.</li>
+      <li><strong>API keys &amp; OAuth tokens:</strong> Syncing API keys and tokens (TMDB, OMDb, Hardcover) is <strong>off by default</strong>; they are omitted from the Google Drive snapshot unless you explicitly enable <strong>&ldquo;Sync API keys &amp; tokens&rdquo;</strong> in Settings. When enabled, keys are transmitted over HTTPS/TLS and re-encrypted locally with Android Keystore when applied on another device. OAuth access tokens are held only in memory while active and are not written to disk by Index.</li>
+    </ul>
+
+    <h3>Google API Services User Data Policy (Limited Use)</h3>
+    <p>Index's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    <p>Google user data (your Google account email and Drive app-data sync file) is used solely to provide user-initiated cross-device sync. It is never sent to developer servers or transferred to third parties, never sold, and never used for advertising, marketing, or training generalized AI/ML models.</p>
+
+    <h3>Revoking Google Drive Access &amp; Deleting Cloud Data</h3>
+    <ul>
+      <li><strong>In Index:</strong> Go to <strong>Settings &rarr; Cloud Sync &rarr; Disconnect</strong> to pause automatic sync, clear local account and sync metadata, and revoke the active session token.</li>
+      <li><strong>In your Google Account:</strong> You can permanently revoke Index's access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> under Third-party apps &amp; services.</li>
+      <li><strong>Deleting the cloud sync file:</strong> Disconnecting stops syncing without deleting the remote snapshot. To permanently delete it, open <strong>Google Drive on the web &rarr; Settings &rarr; Manage apps &rarr; Index &rarr; Options &rarr; Delete hidden app data</strong>.</li>
+    </ul>
 
     <h2>User-Initiated Exports &amp; Backups</h2>
-    <p>Manual JSON/CSV exports and optional daily Storage Access Framework (SAF) auto-backups write solely to the file location you choose (such as local storage or your personal Google Drive). Note that JSON backups may include the API keys and usernames you entered so they can be restored across devices; keep backup files in private storage. Sharing to Gemini or other apps happens only when you explicitly tap the share action.</p>
+    <p>Manual JSON/CSV exports and optional daily Storage Access Framework (SAF) auto-backups write solely to the file location you choose (such as local storage or your personal Google Drive). Note that SAF JSON backups include any configured API keys/tokens and usernames in plaintext so settings can be restored across devices; keep backup files in private storage. By contrast, Google Drive Cloud Sync excludes API keys and tokens by default unless you opt in.</p>
+    <p>Sharing to Gemini or other apps happens only when you explicitly tap the share action. If the app crashes, Index saves a sanitized local crash stack trace (class names and stack frames only—no exception messages or personal data) on-device; nothing is uploaded automatically, and diagnostics are only pre-filled into a GitHub issue or email draft if you explicitly tap Report a Bug or Feature Request in Settings (and can be cleared anytime in Settings).</p>
 
     <h2>Notifications</h2>
     <p>Index uses <code>POST_NOTIFICATIONS</code> solely for optional local Radar release alerts.</p>
 
-    <h2>Data Collection, Sharing &amp; Deletion</h2>
-    <p>The developer does not collect, store, sell, or share any personal data. You can permanently delete all local app data at any time by clearing Index's storage or uninstalling the app. Exported backup files remain under your control wherever you saved them.</p>
+    <h2>Data Collection, Retention, Sharing &amp; Deletion</h2>
+    <p>The developer operates no backend servers and does not collect, receive, store, sell, or share your personal data. All data remains locally on your device and, if you opt in to Google Drive Cloud Sync, inside your own Google Drive <code>appDataFolder</code>. Local data stays on your device until you clear Index's storage or uninstall the app. Cloud sync data remains in your Google Drive <code>appDataFolder</code> until you delete hidden app data in Google Drive (soft-delete tombstones inside the snapshot are pruned after 90 days). Exported SAF backup files remain under your control wherever you saved them.</p>
 
     <h2>Children's Privacy</h2>
     <p>Index is intended for general/adult audiences (18+ in Play listing) and is not directed to children under 13.</p>
