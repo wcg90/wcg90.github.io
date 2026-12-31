@@ -23,7 +23,7 @@
   <main>
     <p><a href="../index.html">&larr; All apps</a></p>
     <h1>Privacy Policy — Index</h1>
-    <p class="meta">Package: <code>com.wcg90.index</code> &middot; Developer: Will Gentry &middot; Effective: December 28, 2026</p>
+    <p class="meta">Package: <code>com.wcg90.index</code> &middot; Developer: Will Gentry &middot; Effective: December 31, 2026</p>
 
     <h2>Overview</h2>
     <p>Index is a local-first personal catalog for books, movies, and TV shows. It has no developer accounts, no ads, no third-party analytics SDKs, and no developer-operated backend servers. Your library database lives locally on your device, and all network features—including optional Google Drive cloud sync—are user-initiated or opt-in.</p>
@@ -38,7 +38,7 @@
       <li><strong>Letterboxd RSS</strong> (optional sync from a public username you enter)</li>
       <li><strong>Google Drive API</strong> (optional two-way cloud sync using your own Google account)</li>
     </ul>
-    <p>Any API keys or personal access tokens you enter (TMDB, OMDb, Hardcover) are encrypted locally using Android Keystore (AES-256-GCM) in DataStore and sent only to their respective service endpoints—except when included in a JSON backup you export or when you explicitly enable the opt-in <strong>&ldquo;Sync API keys &amp; tokens&rdquo;</strong> toggle for Google Drive cloud sync. Requests made to third-party services are governed by their own privacy policies.</p>
+    <p>Any API keys or personal access tokens you enter (TMDB, OMDb, Hardcover) are encrypted locally using Android Keystore (AES-256-GCM) in DataStore and sent only to their respective service endpoints—except when you explicitly enable the opt-in <strong>&ldquo;Include API keys &amp; tokens&rdquo;</strong> option during a manual JSON backup export or the opt-in <strong>&ldquo;Sync API keys &amp; tokens&rdquo;</strong> toggle for Google Drive cloud sync. Requests made to third-party services are governed by their own privacy policies.</p>
 
     <h3>Optional Google Drive Two-Way Sync</h3>
     <p>If you choose to connect Google Drive in Settings, Index uses Google Play Services authorization and requests strictly a single OAuth scope: <code>https://www.googleapis.com/auth/drive.appdata</code>. Index reads and writes only a single JSON snapshot file (<code>index-cloud-sync-v1.json</code>) inside your Google Drive's private, hidden <code>appDataFolder</code>, and queries your Google account email (<code>drive/v3/about</code>) solely to identify and display the connected account on your device. Index cannot view, read, modify, or delete any other files in your Google Drive.</p>
@@ -60,7 +60,7 @@
     </ul>
 
     <h2>User-Initiated Exports &amp; Backups</h2>
-    <p>Manual JSON/CSV exports and optional daily Storage Access Framework (SAF) auto-backups write solely to the file location you choose (such as local storage or your personal Google Drive). Note that SAF JSON backups include any configured API keys/tokens and usernames in plaintext so settings can be restored across devices; keep backup files in private storage. By contrast, Google Drive Cloud Sync excludes API keys and tokens by default unless you opt in.</p>
+    <p>Manual JSON/CSV exports and optional daily Storage Access Framework (SAF) auto-backups write solely to the file location you choose (such as local storage or your personal Google Drive). Both SAF JSON backups and Google Drive Cloud Sync <strong>omit API keys and tokens by default</strong>; during a manual JSON export, they are included in plaintext only if you explicitly check the opt-in <strong>&ldquo;Include API keys &amp; tokens&rdquo;</strong> option (keep any such file in private storage).</p>
     <p>Sharing to Gemini or other apps happens only when you explicitly tap the share action. If the app crashes, Index saves a sanitized local crash stack trace (class names and stack frames only—no exception messages or personal data) on-device; nothing is uploaded automatically, and diagnostics are only pre-filled into a GitHub issue or email draft if you explicitly tap Report a Bug or Feature Request in Settings (and can be cleared anytime in Settings).</p>
 
     <h2>Notifications</h2>

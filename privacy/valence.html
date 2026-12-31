@@ -22,7 +22,7 @@
   <main>
     <p><a href="../index.html">&larr; All apps</a></p>
     <h1>Privacy Policy — Valence</h1>
-    <p class="meta">Package: <code>com.wcg90.valence</code> &middot; Developer: Will Gentry &middot; Effective: December 26, 2026</p>
+    <p class="meta">Package: <code>com.wcg90.valence</code> &middot; Developer: Will Gentry &middot; Effective: December 31, 2026</p>
 
     <h2>Overview</h2>
     <p>Valence is an offline-first mood and emotion logging app with optional physiological health context. It does not require an account, does not request the Android <code>INTERNET</code> permission, contains no ads or third-party analytics SDKs, and does not operate any cloud servers.</p>
@@ -44,7 +44,8 @@
     <p>Valence uses <code>SCHEDULE_EXACT_ALARM</code>, <code>POST_NOTIFICATIONS</code>, and <code>RECEIVE_BOOT_COMPLETED</code> solely to deliver optional local check-in reminder nudges and reschedule them after a reboot or time change.</p>
 
     <h2>User-Initiated Exports &amp; Backups</h2>
-    <p>Your data never leaves your device unless you explicitly export a JSON backup via Android's Storage Access Framework (SAF) or share an analysis prompt (CSV/JSON) through Android's system share sheet.</p>
+    <p>Your data never leaves your device unless you explicitly export a JSON backup via Android's Storage Access Framework (SAF) to a location you select (such as local storage or personal Google Drive) or share an analysis prompt (CSV/JSON) through Android's system share sheet.</p>
+    <p>If the app crashes, Valence saves a sanitized local crash stack trace (class names and stack frames only&mdash;no exception messages, notes, or mood data) on-device. Nothing is uploaded automatically, and diagnostics are only pre-filled into a GitHub issue or email draft if you explicitly tap Report a Bug or Feature Request in Settings (and can be cleared anytime in Settings).</p>
 
     <h2>Data Retention &amp; Deletion</h2>
     <p>You can revoke Health Connect permissions in Android Settings &rarr; Health Connect, or permanently delete all local app data by clearing Valence's storage or uninstalling the app. Previously exported backup files remain under your control wherever you saved them.</p>

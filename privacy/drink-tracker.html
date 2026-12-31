@@ -22,7 +22,7 @@
   <main>
     <p><a href="../index.html">&larr; All apps</a></p>
     <h1>Privacy Policy — Drink Tracker</h1>
-    <p class="meta">Package: <code>com.wcg90.drinktracker</code> &middot; Developer: Will Gentry &middot; Effective: December 26, 2026</p>
+    <p class="meta">Package: <code>com.wcg90.drinktracker</code> &middot; Developer: Will Gentry &middot; Effective: December 31, 2026</p>
 
     <h2>Overview</h2>
     <p>Drink Tracker is an offline-first mindful drinking log and recovery tracking app. It does not require an account, does not request the Android <code>INTERNET</code> permission, contains no ads or third-party analytics SDKs, and does not operate any cloud servers.</p>
@@ -40,6 +40,7 @@
 
     <h2>User-Initiated Exports &amp; Backups</h2>
     <p>Optional manual or daily automatic backups via Android's Storage Access Framework (SAF) write solely to the file you explicitly select (such as local storage or your personal Google Drive). Sharing an analysis prompt to Gemini or another app occurs only when you tap the share action.</p>
+    <p>If the app crashes, Drink Tracker saves a sanitized local crash stack trace (class names and stack frames only&mdash;no exception messages or personal drinking logs) on-device. Nothing is uploaded automatically, and diagnostics are only pre-filled into a GitHub issue or email draft if you explicitly tap Report a Bug or Feature Request in Settings (and can be cleared anytime in Settings).</p>
 
     <h2>Notifications</h2>
     <p>Drink Tracker uses <code>POST_NOTIFICATIONS</code> solely for optional local check-in reminders.</p>
